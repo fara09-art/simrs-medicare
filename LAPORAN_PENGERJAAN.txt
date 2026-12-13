@@ -1,0 +1,43 @@
+LAPORAN PENGERJAAN SIMRS MEDICARE
+CodeIgniter 3 & MySQL
+
+1. Pendahuluan
+Proyek ini mengerjakan tutorial Membangun SIM Rumah Sakit dengan CodeIgniter 3
+dan MySQL menjadi aplikasi SIMRS MediCare yang dapat dijalankan. Versi ini
+mencakup fondasi dan modul inti Bagian I: autentikasi, master data, pasien,
+pendaftaran dan antrian, rawat jalan, rawat inap, farmasi, kasir dan billing,
+dashboard, laporan, serta audit log.
+
+2. Teknologi
+CodeIgniter 3.1.13, PHP 7.4 sampai 8.2, MySQL 8 atau MariaDB, Bootstrap 5,
+dan Chart.js. Password pengguna disimpan dalam bentuk hash bcrypt dan setiap
+form dilindungi token CSRF.
+
+3. Modul yang dikerjakan
+- Login dan hak akses berdasarkan role (admin, pendaftaran, dokter, kasir, farmasi).
+- Master data poli, dokter, kamar, dan pengguna.
+- Data pasien dengan nomor rekam medis otomatis dan kartu pasien siap cetak.
+- Pendaftaran kunjungan dengan nomor antrian per poli dan tagihan awal otomatis.
+- Rawat jalan dengan catatan SOAP, diagnosa, tindakan, dan e-resep.
+- Rawat inap dengan admisi, pengelolaan bed, pemulangan, dan tagihan kamar otomatis.
+- Farmasi dengan stok obat per batch, tanggal kedaluwarsa, dan penanda stok menipis.
+- Kasir dan billing dengan rincian tagihan, pembayaran, dan kwitansi siap cetak.
+- Dashboard berisi ringkasan dan grafik kunjungan per poli.
+- Laporan ringkasan, ekspor CSV, dan audit log aktivitas pengguna.
+
+4. Database
+Database simrs_medicare terdiri dari 13 tabel: users, poli, dokter, pasien,
+kunjungan, rekam_medis, obat, kamar, rawat_inap, tagihan, tagihan_detail,
+pembayaran, dan audit_log. File SQL beserta data awal tersedia di folder
+database pada paket proyek.
+
+5. Cara menjalankan
+Salin folder proyek ke htdocs XAMPP, import file simrs_medicare.sql melalui
+phpMyAdmin, lalu buka alamat localhost/simrs-medicare. Akun awal adalah
+admin dengan password admin123.
+
+6. Pengembangan lanjutan
+Modul Bagian II seperti IGD, radiologi, kamar operasi, gizi, logistik,
+kepegawaian, akuntansi, portal pasien, bridging BPJS dan SATUSEHAT, PWA,
+data mart, keamanan 2FA, ketersediaan tinggi, dan migrasi data dapat
+ditambahkan bertahap mengikuti bab 25 sampai 52 pada tutorial.
