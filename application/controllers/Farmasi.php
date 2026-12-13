@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 class Farmasi extends MY_Controller {
     public function index() {
-        $data = array('title' => 'Farmasi', 'obat' => $this->Simrs_model->get_all('obat', 'nama ASC'));
+        $data = array('title' => 'Farmasi', 'obat' => $this->Simrs_model->get_all('obat', 'tanggal_kedaluwarsa ASC, nama ASC') /* FEFO */);
         $this->render('farmasi/index', $data);
     }
     public function simpan() {

@@ -15,6 +15,9 @@ class Pasien extends MY_Controller {
                 'golongan_darah' => $this->input->post('golongan_darah', TRUE),
                 'telepon' => $this->input->post('telepon', TRUE), 'alamat' => $this->input->post('alamat', TRUE),
                 'alergi' => $this->input->post('alergi', TRUE));
+            if (!empty($data['nik']) && $this->db->field_exists('nik_hash', 'pasien')) {
+                $data['nik_hash'] = hash('sha256', $data['nik']); // blind index (Bab 45)
+            }
             if (!$data['nama']) { $this->flash('Nama pasien wajib diisi.', 'error'); redirect($id ? 'pasien/edit/'.$id : 'pasien/tambah'); }
             if ($id) { $this->Simrs_model->update('pasien', $id, $data); $this->flash('Data pasien diperbarui.'); }
             else {

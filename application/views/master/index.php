@@ -35,8 +35,7 @@
 <div class="col-6"><input name="nama" class="form-control" placeholder="Nama" required></div>
 <div class="col-6"><input name="username" class="form-control" placeholder="Username" required></div>
 <div class="col-6"><input type="password" name="password" class="form-control" placeholder="Password" required></div>
-<div class="col-6"><select name="role" class="form-select"><option>admin</option><option>pendaftaran</option>
-<option>dokter</option><option>kasir</option><option>farmasi</option></select></div></div>
+<div class="col-6"><select name="role" class="form-select"><option>admin</option><option>pendaftaran</option><option>dokter</option><option>perawat</option><option>kasir</option><option>farmasi</option><option>laboratorium</option><option>radiologi</option><option>igd</option><option>gizi</option><option>logistik</option><option>sdm</option><option>akuntansi</option><option>coder</option><option>manajemen</option></select></div></div>
 <button class="btn btn-primary btn-sm mt-2">Tambah Pengguna (khusus admin)</button><?= form_close() ?></div>
 <div class="col-lg-7"><table class="table mb-0"><thead><tr><th>Nama</th><th>Username</th><th>Role</th><th>Status</th><th>Aksi (admin)</th></tr></thead><tbody>
 <?php foreach ($users as $u): ?><tr><td><?= e($u->nama) ?></td><td><?= e($u->username) ?></td>

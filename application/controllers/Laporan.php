@@ -22,4 +22,17 @@ class Laporan extends MY_Controller {
             $r->nama_poli, $r->nama_dokter, $r->penjamin, $r->status));
         fclose($out);
     }
+    public function ekspor_excel() {
+        $rows = $this->Simrs_model->kunjungan_list();
+        header('Content-Type: application/vnd.ms-excel; charset=utf-8');
+        header('Content-Disposition: attachment; filename=laporan-kunjungan.xls');
+        echo "<table border=1><tr><th>Tanggal</th><th>No Antrian</th><th>No RM</th><th>Pasien</th>"
+            . "<th>Poli</th><th>Dokter</th><th>Penjamin</th><th>Status</th></tr>";
+        foreach ($rows as $r) {
+            echo '<tr><td>' . e($r->tanggal) . '</td><td>' . e($r->no_antrian) . '</td><td>' . e($r->no_rm)
+                . '</td><td>' . e($r->nama_pasien) . '</td><td>' . e($r->nama_poli) . '</td><td>'
+                . e($r->nama_dokter) . '</td><td>' . e($r->penjamin) . '</td><td>' . e($r->status) . '</td></tr>';
+        }
+        echo '</table>';
+    }
 }

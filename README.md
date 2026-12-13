@@ -1,10 +1,24 @@
 # SIMRS MediCare - CodeIgniter 3 & MySQL
 
-Implementasi inti (Bagian I) dari tutorial *Membangun SIM Rumah Sakit dengan
-CodeIgniter 3 & MySQL*: login & hak akses, master data, data pasien + nomor
-rekam medis, pendaftaran & antrian, rawat jalan (SOAP + e-resep), rawat inap
-& bed management, farmasi/stok obat, kasir & billing + kwitansi, dashboard
-Chart.js, laporan ekspor CSV, dan audit log.
+Implementasi lengkap tutorial *Membangun SIM Rumah Sakit dengan
+CodeIgniter 3 & MySQL* (52 bab): login & hak akses, master data (termasuk
+penjamin, tindakan, ICD-10), data pasien + nomor rekam medis, pendaftaran &
+antrian, rawat jalan (SOAP + e-resep), rawat inap, CPPT, laboratorium,
+farmasi FEFO, kasir & billing + kwitansi, dashboard Chart.js, laporan
+CSV/Excel, audit log, caching, REST API, pengaturan & backup, IGD/triase,
+radiologi, kamar operasi, gizi, gudang & pengadaan, kepegawaian &
+presensi, jasa medis, akuntansi, portal pasien (booking + QR check-in),
+kios antrian loket, notifikasi, formulir dinamis, bridging BPJS,
+integrasi SATUSEHAT FHIR, realtime SSE, PWA, laporan RL Kemenkes &
+indikator mutu, rekam medis & casemix, data mart eksekutif, keamanan
+lanjutan (2FA TOTP, rate limiting, blind index NIK, header keamanan),
+pengujian otomatis + GitHub Actions, bank darah, serta dokumentasi
+ketersediaan tinggi dan migrasi data (folder `docs/`).
+
+Catatan integrasi: pengiriman sungguhan ke BPJS/SATUSEHAT dan
+email/WhatsApp membutuhkan kredensial resmi fasilitas kesehatan;
+aplikasi mengelola antrian, payload, dan statusnya (lihat
+`docs/INTEGRASI.md`).
 
 ## Cara menjalankan di XAMPP/Laragon
 
@@ -53,9 +67,11 @@ dipublikasikan ke internet:
 
 - PHP 7.4-8.2, MySQL 8/MariaDB. Framework CodeIgniter 3.1.13 disertakan.
 - Password tersimpan sebagai hash bcrypt, form dilindungi CSRF token.
-- Modul lanjutan Bagian II (IGD, radiologi, kamar operasi, gizi, logistik,
-  kepegawaian, akuntansi, portal pasien, bridging BPJS/SATUSEHAT, PWA,
-  data mart, 2FA, HA, migrasi data) belum termasuk versi inti ini dan
-  dapat dikembangkan bertahap mengikuti bab 25-52 tutorial.
-- Teruji otomatis 30/30 skenario pada PHP 8.3 (login, seluruh menu, alur
-  pasien sampai kasir, rawat inap, CSV, dan pengelolaan akun pengguna).
+- Database yang sudah berjalan cukup mengimpor
+  `database/migrasi_modul_lanjutan.sql` untuk menambah tabel modul
+  lanjutan tanpa menghapus data lama.
+- Pengujian: `php tests/test_simrs.php` (juga berjalan di GitHub Actions).
+- Teruji otomatis 77/77 skenario pada PHP 8.3: login, seluruh menu inti
+  dan 21 modul lanjutan (tampil + simpan data), portal pasien, kios,
+  REST API, ETL data mart, ekspor Excel/RL, backup, health check, SSE,
+  PWA, dan login 2FA TOTP. Tes unit: `php tests/test_simrs.php`.
