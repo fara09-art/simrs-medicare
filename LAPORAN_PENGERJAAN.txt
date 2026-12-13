@@ -41,3 +41,17 @@ Modul Bagian II seperti IGD, radiologi, kamar operasi, gizi, logistik,
 kepegawaian, akuntansi, portal pasien, bridging BPJS dan SATUSEHAT, PWA,
 data mart, keamanan 2FA, ketersediaan tinggi, dan migrasi data dapat
 ditambahkan bertahap mengikuti bab 25 sampai 52 pada tutorial.
+
+7. Keamanan akun dan hasil pengujian
+Setiap pengguna dapat mengganti passwordnya sendiri melalui menu Ganti
+Password. Admin dapat mereset password pengguna lain serta mengaktifkan
+atau menonaktifkan akun melalui Master Data, sehingga akun bawaan dapat
+diamankan sebelum aplikasi dipublikasikan. Password baru minimal 8
+karakter dan tersimpan sebagai hash bcrypt.
+
+Aplikasi telah diuji otomatis pada PHP 8.3 dengan 30 skenario dan seluruhnya
+lulus: login benar dan salah, seluruh menu, tambah pasien dan nomor rekam
+medis, pendaftaran dan nomor antrian, pemeriksaan SOAP, farmasi, tagihan dan
+pembayaran kasir, kwitansi, rawat inap, ekspor CSV, tambah pengguna, ganti
+password, reset password, nonaktifkan akun, serta penolakan login akun
+nonaktif.

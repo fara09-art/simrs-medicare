@@ -57,3 +57,5 @@ dipublikasikan ke internet:
   kepegawaian, akuntansi, portal pasien, bridging BPJS/SATUSEHAT, PWA,
   data mart, 2FA, HA, migrasi data) belum termasuk versi inti ini dan
   dapat dikembangkan bertahap mengikuti bab 25-52 tutorial.
+- Teruji otomatis 30/30 skenario pada PHP 8.3 (login, seluruh menu, alur
+  pasien sampai kasir, rawat inap, CSV, dan pengelolaan akun pengguna).
