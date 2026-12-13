@@ -22,6 +22,7 @@
       <h3 class="mb-0"><?= e($title ?? '') ?></h3>
       <div class="text-end">
         <div><?= e($this->session->userdata('nama')) ?> <span class="badge bg-primary"><?= e($this->session->userdata('role')) ?></span></div>
+        <a href="<?= site_url('profil') ?>" class="small">Ganti Password</a> &middot;
         <a href="<?= site_url('auth/logout') ?>" class="small">Keluar</a>
       </div>
     </div>

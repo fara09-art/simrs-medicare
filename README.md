@@ -25,7 +25,18 @@ Chart.js, laporan ekspor CSV, dan audit log.
 | dokter | dokter123 | dokter |
 | kasir | kasir123 | kasir |
 
-Ganti password setelah login pertama kali untuk pemakaian nyata.
+Akun awal ini hanya untuk mencoba di komputer lokal. Sebelum aplikasi
+dipublikasikan ke internet:
+
+1. Login sebagai `admin`, buka **Master Data > Pengguna & Hak Akses**,
+   buat akun admin baru dengan username dan password kuat (minimal 8 karakter).
+2. Keluar, lalu login memakai akun admin baru tersebut.
+3. Di tabel pengguna, **reset password** atau **nonaktifkan** akun bawaan
+   (`admin`, `pendaftaran`, `dokter`, `kasir`). Akun nonaktif tidak dapat login.
+4. Setiap pengguna dapat mengganti passwordnya sendiri lewat menu
+   **Ganti Password** di kanan atas.
+5. Hapus data pasien contoh, gunakan HTTPS, dan atur environment ke
+   `production` pada `index.php`.
 
 ## Alur pemakaian
 

@@ -38,8 +38,23 @@
 <div class="col-6"><select name="role" class="form-select"><option>admin</option><option>pendaftaran</option>
 <option>dokter</option><option>kasir</option><option>farmasi</option></select></div></div>
 <button class="btn btn-primary btn-sm mt-2">Tambah Pengguna (khusus admin)</button><?= form_close() ?></div>
-<div class="col-lg-7"><table class="table mb-0"><thead><tr><th>Nama</th><th>Username</th><th>Role</th></tr></thead><tbody>
+<div class="col-lg-7"><table class="table mb-0"><thead><tr><th>Nama</th><th>Username</th><th>Role</th><th>Status</th><th>Aksi (admin)</th></tr></thead><tbody>
 <?php foreach ($users as $u): ?><tr><td><?= e($u->nama) ?></td><td><?= e($u->username) ?></td>
-<td><span class="badge bg-primary"><?= e($u->role) ?></span></td></tr><?php endforeach; ?>
-</tbody></table></div></div></div></div></div>
+<td><span class="badge bg-primary"><?= e($u->role) ?></span></td>
+<td><?php if ($u->aktif): ?><span class="badge bg-success">Aktif</span><?php else: ?><span class="badge bg-secondary">Nonaktif</span><?php endif; ?></td>
+<td>
+<details><summary class="small">Reset password</summary>
+<?= form_open('master/reset_password/'.$u->id) ?>
+<input type="password" name="password_baru" class="form-control form-control-sm mt-1" placeholder="Password baru (min. 8)" required minlength="8" autocomplete="new-password">
+<input type="password" name="password_konfirmasi" class="form-control form-control-sm mt-1" placeholder="Ulangi password baru" required minlength="8" autocomplete="new-password">
+<button class="btn btn-warning btn-sm mt-1">Reset</button><?= form_close() ?></details>
+<?= form_open('master/toggle_user/'.$u->id) ?>
+<button class="btn btn-outline-<?= $u->aktif ? 'danger' : 'success' ?> btn-sm mt-1"
+  onclick="return confirm('<?= $u->aktif ? 'Nonaktifkan' : 'Aktifkan kembali' ?> pengguna <?= e($u->username) ?>?')"><?= $u->aktif ? 'Nonaktifkan' : 'Aktifkan' ?></button>
+<?= form_close() ?>
+</td></tr><?php endforeach; ?>
+</tbody></table>
+<p class="small text-muted mt-2">Sebelum aplikasi dipublikasikan: buat akun admin baru dengan password kuat, login memakai akun itu,
+lalu reset password atau nonaktifkan akun bawaan (admin, pendaftaran, dokter, kasir). Akun nonaktif tidak dapat login.</p>
+</div></div></div></div></div>
 </div>
