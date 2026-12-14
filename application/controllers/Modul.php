@@ -181,6 +181,16 @@ class Modul extends MY_Controller {
                 $pesan .= ' Jumlah layanan dihitung dari kunjungan selesai dokter ini.';
             }
         }
+        if ($slug === 'radiologi') {
+            $this->load->library('orthanc_client');
+            if ($this->orthanc_client->siap() && !empty($data['pasien'])) {
+                $studi = $this->orthanc_client->cari_studi($data['pasien']);
+                if ($studi['ok'] && !empty($studi['data'])) {
+                    $pesan .= ' Studi DICOM ditemukan di PACS: '
+                        . $this->orthanc_client->url_viewer($studi['data'][0]['ID']);
+                }
+            }
+        }
         if ($slug === 'kepegawaian') {
             $data['latitude'] = $this->input->post('latitude', TRUE);
             $data['longitude'] = $this->input->post('longitude', TRUE);

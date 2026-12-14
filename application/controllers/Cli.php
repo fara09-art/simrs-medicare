@@ -57,6 +57,26 @@ class Cli extends CI_Controller {
         }
         echo count($rows) . " resource diproses.\n";
     }
+    public function buat_kunci_vapid() {
+        $this->load->library('web_push');
+        $kunci = Web_push::buat_kunci();
+        echo "VAPID_PUBLIC_KEY=" . $kunci['public'] . "\n";
+        echo "VAPID_PRIVATE_KEY=" . $kunci['private'] . "\n";
+        echo "Simpan sebagai environment variable di server, jangan commit ke GitHub.\n";
+    }
+    public function push() {
+        $this->load->library('web_push');
+        $rows = $this->db->get('push_subscription')->result();
+        foreach ($rows as $r) {
+            $hasil = $this->web_push->kirim($r->endpoint);
+            echo 'Push user #' . $r->user_id . ': ' . $hasil['pesan'] . "\n";
+            if (isset($hasil['kode']) && in_array($hasil['kode'], array(404, 410))) {
+                $this->db->where('id', $r->id)->delete('push_subscription');
+                echo "  langganan kedaluwarsa dihapus.\n";
+            }
+        }
+        echo count($rows) . " langganan diproses.\n";
+    }
     public function bpjs() {
         $this->load->library('bpjs_client');
         $rows = $this->db->get_where('bpjs_sep', array('status' => 'Draft'))->result();

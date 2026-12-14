@@ -28,3 +28,9 @@ $config['notifikasi'] = array(
     'wa_gateway_url' => getenv('WA_GATEWAY_URL') ?: '',
     'wa_token' => getenv('WA_TOKEN') ?: '',
 );
+
+$config['orthanc'] = array(
+    'base_url' => getenv('ORTHANC_URL') ?: '',
+    'username' => getenv('ORTHANC_USER') ?: '',
+    'password' => getenv('ORTHANC_PASS') ?: '',
+);
