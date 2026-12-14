@@ -41,6 +41,47 @@ class Auth extends CI_Controller {
         }
         $this->load->view('auth/login');
     }
+    /** Daftar akun baru. Pendaftar pertama (belum ada admin selain akun contoh)
+        otomatis menjadi admin; berikutnya memilih role non-admin. */
+    public function daftar() {
+        if ($this->session->userdata('user_id')) redirect('dashboard');
+        $admin_nyata = $this->db->where('role', 'admin')->where('aktif', 1)
+            ->where_not_in('username', array('admin'))->count_all_results('users');
+        $pertama = $admin_nyata === 0;
+        if ($this->input->post()) {
+            $nama = trim((string)$this->input->post('nama', TRUE));
+            $username = trim((string)$this->input->post('username', TRUE));
+            $password = (string)$this->input->post('password');
+            $konfirmasi = (string)$this->input->post('konfirmasi');
+            $role_pilihan = array('pendaftaran', 'dokter', 'perawat', 'kasir', 'farmasi',
+                'laboratorium', 'radiologi', 'igd', 'gizi', 'logistik', 'sdm',
+                'akuntansi', 'coder', 'manajemen');
+            $role = $pertama ? 'admin'
+                : (in_array($this->input->post('role', TRUE), $role_pilihan)
+                    ? $this->input->post('role', TRUE) : 'pendaftaran');
+            if (!$nama || !$username || strlen($password) < 8) {
+                $this->session->set_flashdata('error',
+                    'Nama, username, dan password minimal 8 karakter wajib diisi.');
+                redirect('auth/daftar');
+            }
+            if ($password !== $konfirmasi) {
+                $this->session->set_flashdata('error', 'Konfirmasi password tidak sama.');
+                redirect('auth/daftar');
+            }
+            if ($this->Simrs_model->user_by_username($username)) {
+                $this->session->set_flashdata('error', 'Username sudah dipakai, pilih yang lain.');
+                redirect('auth/daftar');
+            }
+            $id = $this->Simrs_model->insert('users', array('nama' => $nama,
+                'username' => $username,
+                'password' => password_hash($password, PASSWORD_BCRYPT),
+                'role' => $role, 'aktif' => 1));
+            $this->session->set_userdata(array('user_id' => $id, 'nama' => $nama, 'role' => $role));
+            $this->Simrs_model->audit('Daftar akun baru sebagai ' . $role);
+            redirect('dashboard');
+        }
+        $this->load->view('auth/daftar', array('pertama' => $pertama));
+    }
     public function verifikasi_2fa() {
         $pending = $this->session->userdata('pending_2fa_user_id');
         if (!$pending) redirect('auth/login');

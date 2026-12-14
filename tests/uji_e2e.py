@@ -112,6 +112,20 @@ try:
     s,h=req('kasir/bayar/1',{'csrf_test_name':tok,'jumlah':'10000','metode':'Tunai'})
     cek('Pembayaran kasir', 'Pembayaran tercatat' in h, h[:200])
     s,h=req('keuangan'); cek('Jurnal otomatis di laporan keuangan', 'Pendapatan' in h, h[:200])
+    # daftar akun baru
+    req('auth/logout')
+    s,h=req('auth/daftar'); cek('Halaman daftar', s==200 and 'Daftar Akun' in h, str(s))
+    s,h=req('auth/daftar',{'csrf_test_name':csrf(h),'nama':'Petugas Baru','username':'petugasbaru',
+        'role':'kasir','password':'password123','konfirmasi':'password123'})
+    cek('Daftar akun baru masuk dashboard', 'Dashboard' in h, h[:200])
+    req('auth/logout')
+    s,h=req('auth/daftar')
+    s,h=req('auth/daftar',{'csrf_test_name':csrf(h),'nama':'Duplikat','username':'petugasbaru',
+        'role':'kasir','password':'password123','konfirmasi':'password123'})
+    cek('Username duplikat ditolak', 'sudah dipakai' in h, h[:200])
+    s,h=req('auth/login'); tok=csrf(h)
+    s,h=req('auth/login',{'csrf_test_name':tok,'username':'admin','password':'admin123'})
+    cek('Login admin lagi', 'Dashboard' in h, h[:200])
     # 2FA
     s,h=req('profil'); tok=csrf(h)
     s,h=req('profil/aktifkan_2fa',{'csrf_test_name':tok})

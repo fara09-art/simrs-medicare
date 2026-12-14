@@ -30,27 +30,18 @@ aplikasi mengelola antrian, payload, dan statusnya (lihat
    `application/config/database.php`.
 5. Buka http://localhost/simrs-medicare
 
-## Akun awal
+## Akun dan pendaftaran
 
-| Username | Password | Role |
-|---|---|---|
-| admin | admin123 | admin |
-| pendaftaran | daftar123 | pendaftaran |
-| dokter | dokter123 | dokter |
-| kasir | kasir123 | kasir |
+Pengguna baru mendaftar lewat tautan **Daftar di sini** di halaman login.
+Pendaftar pertama otomatis menjadi **Administrator**; pendaftar berikutnya
+memilih role bagiannya (pendaftaran, dokter, kasir, dan sebagainya), dan
+admin dapat mengubah/menonaktifkan akun lewat **Master Data > Pengguna &
+Hak Akses**.
 
-Akun awal ini hanya untuk mencoba di komputer lokal. Sebelum aplikasi
-dipublikasikan ke internet:
-
-1. Login sebagai `admin`, buka **Master Data > Pengguna & Hak Akses**,
-   buat akun admin baru dengan username dan password kuat (minimal 8 karakter).
-2. Keluar, lalu login memakai akun admin baru tersebut.
-3. Di tabel pengguna, **reset password** atau **nonaktifkan** akun bawaan
-   (`admin`, `pendaftaran`, `dokter`, `kasir`). Akun nonaktif tidak dapat login.
-4. Setiap pengguna dapat mengganti passwordnya sendiri lewat menu
-   **Ganti Password** di kanan atas.
-5. Hapus data pasien contoh, gunakan HTTPS, dan atur environment ke
-   `production` pada `index.php`.
+Database contoh masih menyertakan akun bawaan untuk mencoba di komputer
+lokal. Setelah admin pertama mendaftar, nonaktifkan akun bawaan itu dengan
+mengimpor `database/nonaktifkan_akun_contoh.sql`, supaya tidak ada yang
+masuk memakai akun contoh.
 
 ## Alur pemakaian
 
