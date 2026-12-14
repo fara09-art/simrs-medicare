@@ -14,11 +14,19 @@ disediakan dari aplikasi ini:
 - SATUSEHAT: `client_id`, `client_secret`, dan Organization ID dari
   platform SATUSEHAT Kemenkes (OAuth2), serta ID IHS pasien/tenaga medis.
 
-Setelah kredensial resmi diperoleh, isi konfigurasi di server produksi
-(jangan commit ke GitHub), lalu worker `php index.php cli satusehat`
-dan halaman modul dipakai untuk memantau antrian, respons, dan kegagalan
-pengiriman. Payload FHIR dibentuk otomatis dari data lokal saat data
-antrian dibuat.
+Library kliennya sudah tersedia: `Bpjs_client` (tanda tangan HMAC
+cons-id/timestamp, peserta, rujukan, SEP, antrean online Task ID),
+`Satusehat_client` (OAuth2 client credentials + kirim resource FHIR R4
++ pembentuk payload Patient), dan `Notifikasi_sender` (SMTP + WhatsApp
+gateway). Konfigurasi dibaca dari environment variable
+(`application/config/integrasi.php`): BPJS_CONS_ID, BPJS_SECRET_KEY,
+BPJS_USER_KEY, SATUSEHAT_CLIENT_ID, SATUSEHAT_CLIENT_SECRET,
+SATUSEHAT_ORG_ID, SMTP_HOST/USER/PASS, WA_GATEWAY_URL/WA_TOKEN.
+Setelah kredensial resmi diperoleh, isi environment variable di server
+produksi (jangan commit ke GitHub), lalu jalankan worker
+`php index.php cli bpjs`, `php index.php cli satusehat`, dan
+`php index.php cli notifikasi` untuk mengirim antrian dan mencatat
+responsnya.
 
 Notifikasi email/WhatsApp (Bab 36) serupa: antrian pesan sudah dikelola
 aplikasi; pengiriman membutuhkan SMTP server dan WhatsApp gateway resmi

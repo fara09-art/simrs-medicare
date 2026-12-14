@@ -8,6 +8,10 @@ class App_cache {
     }
     private function path($key) { return $this->dir . md5($key) . '.cache'; }
     public function get($key) {
+        if (function_exists('apcu_fetch')) {
+            $ok = FALSE; $v = apcu_fetch('medicare_' . $key, $ok);
+            if ($ok) return $v;
+        }
         $p = $this->path($key);
         if (!is_file($p)) return NULL;
         $data = @unserialize(file_get_contents($p));
@@ -15,6 +19,11 @@ class App_cache {
         return $data['val'];
     }
     public function set($key, $val, $ttl = 300) {
+        if (function_exists('apcu_store')) apcu_store('medicare_' . $key, $val, $ttl);
+        if (class_exists('Redis') && getenv('REDIS_HOST')) {
+            try { $r = new Redis(); $r->connect(getenv('REDIS_HOST'), (int)(getenv('REDIS_PORT') ?: 6379));
+                $r->setex('medicare_' . $key, $ttl, serialize($val)); } catch (Exception $e) {}
+        }
         @file_put_contents($this->path($key), serialize(array('exp' => time() + $ttl, 'val' => $val)));
     }
     public function remember($key, $ttl, $callback) {
@@ -34,6 +43,7 @@ class App_cache {
         $size = 0;
         foreach ($files as $f) $size += filesize($f);
         return array('files' => count($files), 'bytes' => $size,
-            'opcache' => function_exists('opcache_get_status') && opcache_get_status() !== FALSE);
+            'opcache' => function_exists('opcache_get_status') && opcache_get_status() !== FALSE,
+            'apcu' => function_exists('apcu_fetch'), 'redis' => class_exists('Redis') && (bool)getenv('REDIS_HOST'));
     }
 }

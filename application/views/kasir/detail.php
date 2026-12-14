@@ -13,6 +13,7 @@
 <option>Tunai</option><option>Transfer</option><option>Kartu Debit</option><option>QRIS</option></select></div>
 <button class="btn btn-success w-100">Catat Pembayaran</button><?= form_close() ?>
 <a class="btn btn-outline-secondary w-100 mt-2" href="<?= site_url('kasir/kwitansi/'.$t->id) ?>" target="_blank">Cetak Kwitansi</a>
+<a class="btn btn-outline-danger w-100 mt-2" href="<?= site_url('kasir/kwitansi_pdf/'.$t->id) ?>">Download Kwitansi PDF</a>
 </div></div>
 <div class="card"><div class="card-header">Riwayat Pembayaran</div><ul class="list-group list-group-flush">
 <?php if (!$t->bayar): ?><li class="list-group-item text-muted">Belum ada pembayaran.</li><?php endif; ?>

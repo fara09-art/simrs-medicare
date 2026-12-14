@@ -93,6 +93,19 @@ class Api extends CI_Controller {
         if ($q !== '') $this->db->group_start()->like('nama', $q)->or_like('no_rm', $q)->group_end();
         $this->json(array('pasien' => $this->db->get('pasien')->result()));
     }
+    /** Simpan langganan Web Push PWA (Bab 41). */
+    public function push_subscribe() {
+        $user = $this->auth_user();
+        $b = $this->body();
+        if (empty($b['endpoint'])) $this->json(array('error' => 'endpoint wajib diisi.'), 422);
+        $keys = isset($b['keys']) ? $b['keys'] : array();
+        $this->db->insert('push_subscription', array('user_id' => $user->user_id,
+            'endpoint' => $b['endpoint'],
+            'p256dh' => isset($keys['p256dh']) ? $keys['p256dh'] : NULL,
+            'auth' => isset($keys['auth']) ? $keys['auth'] : NULL,
+            'created_at' => date('Y-m-d H:i:s')));
+        $this->json(array('ok' => TRUE), 201);
+    }
     public function pendaftaran() {
         $this->auth_user();
         $b = $this->body();

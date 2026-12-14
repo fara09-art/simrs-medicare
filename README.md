@@ -71,7 +71,7 @@ dipublikasikan ke internet:
   `database/migrasi_modul_lanjutan.sql` untuk menambah tabel modul
   lanjutan tanpa menghapus data lama.
 - Pengujian: `php tests/test_simrs.php` (juga berjalan di GitHub Actions).
-- Teruji otomatis 77/77 skenario pada PHP 8.3: login, seluruh menu inti
+- Teruji otomatis 84/84 skenario pada PHP 8.3: login, seluruh menu inti
   dan 21 modul lanjutan (tampil + simpan data), portal pasien, kios,
   REST API, ETL data mart, ekspor Excel/RL, backup, health check, SSE,
-  PWA, dan login 2FA TOTP. Tes unit: `php tests/test_simrs.php`.
+  PWA, login 2FA TOTP, billing otomatis modul klinis, triase ESI/MST/FEFO, jurnal otomatis, kwitansi PDF, dan ekspor XLSX asli. Tes unit: `php tests/test_simrs.php`.

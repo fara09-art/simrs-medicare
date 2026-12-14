@@ -14,13 +14,14 @@ class Cli extends CI_Controller {
     public function notifikasi() {
         $rows = $this->db->get_where('notifikasi', array('status' => 'Antrian'))->result();
         foreach ($rows as $r) {
-            // Kanal In-App langsung terkirim; Email/WhatsApp memakai SMTP/gateway
-            // yang dikonfigurasi di server produksi (lihat docs/INTEGRASI.md).
-            $status = ($r->kanal === 'In-App') ? 'Terkirim' : 'Antrian';
-            if ($status === 'Terkirim') {
+            $this->load->library('notifikasi_sender');
+            $hasil = $this->notifikasi_sender->kirim($r->kanal, $r->tujuan, $r->judul, $r->pesan);
+            $status = $hasil['ok'] ? 'Terkirim' : 'Antrian';
+            if ($hasil['ok']) {
                 $this->db->where('id', $r->id)->update('notifikasi', array('status' => $status));
             }
-            echo '[' . $r->kanal . '] ke ' . $r->tujuan . ': ' . $r->judul . ' -> ' . $status . "\n";
+            echo '[' . $r->kanal . '] ke ' . $r->tujuan . ': ' . $r->judul
+                . ' -> ' . $status . ' (' . $hasil['pesan'] . ")\n";
         }
         echo count($rows) . " notifikasi diproses.\n";
     }
@@ -43,11 +44,31 @@ class Cli extends CI_Controller {
         echo $this->db->affected_rows() . " booking lama ditandai hangus.\n";
     }
     public function satusehat() {
+        $this->load->library('satusehat_client');
         $rows = $this->db->get_where('satusehat_antrian', array('status' => 'Antrian'))->result();
         foreach ($rows as $r) {
-            echo 'Resource ' . $r->resource . ' ref ' . $r->referensi
-                . ": menunggu kredensial SATUSEHAT produksi.\n";
+            $hasil = $this->satusehat_client->kirim_resource($r->resource, $r->payload);
+            if ($hasil['ok']) {
+                $this->db->where('id', $r->id)->update('satusehat_antrian',
+                    array('status' => 'Terkirim', 'respons' => $hasil['mentah']));
+            }
+            echo 'Resource ' . $r->resource . ' ref ' . $r->referensi . ': '
+                . ($hasil['ok'] ? 'terkirim' : $hasil['pesan']) . "\n";
         }
-        echo count($rows) . " resource dalam antrian.\n";
+        echo count($rows) . " resource diproses.\n";
+    }
+    public function bpjs() {
+        $this->load->library('bpjs_client');
+        $rows = $this->db->get_where('bpjs_sep', array('status' => 'Draft'))->result();
+        foreach ($rows as $r) {
+            $peserta = $this->bpjs_client->peserta_by_kartu($r->no_kartu);
+            if ($peserta['ok']) {
+                $this->db->where('id', $r->id)->update('bpjs_sep',
+                    array('status' => 'Terkirim', 'respons' => $peserta['mentah']));
+            }
+            echo 'SEP ' . $r->pasien . ' kartu ' . $r->no_kartu . ': '
+                . ($peserta['ok'] ? 'peserta terverifikasi BPJS' : $peserta['pesan']) . "\n";
+        }
+        echo count($rows) . " data BPJS diproses.\n";
     }
 }

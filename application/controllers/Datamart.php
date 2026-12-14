@@ -30,6 +30,29 @@ class Datamart extends MY_Controller {
             else $this->db->insert('dm_kunjungan_harian', $data);
             $n++;
         }
+        // Skema bintang: dimensi waktu/poli/dokter + fakta kunjungan (Bab 44)
+        if ($this->db->table_exists('dm_fakta_kunjungan')) {
+            foreach ($this->Simrs_model->get_all('poli') as $poli) {
+                $ada = $this->db->get_where('dm_dim_poli', array('poli_id' => $poli->id))->row();
+                if (!$ada) $this->db->insert('dm_dim_poli', array('poli_id' => $poli->id, 'nama_poli' => $poli->nama));
+            }
+            foreach ($this->Simrs_model->get_all('dokter') as $dokter) {
+                $ada = $this->db->get_where('dm_dim_dokter', array('dokter_id' => $dokter->id))->row();
+                if (!$ada) $this->db->insert('dm_dim_dokter', array('dokter_id' => $dokter->id, 'nama_dokter' => $dokter->nama));
+            }
+            $this->db->truncate('dm_fakta_kunjungan');
+            $fakta = $this->db->select('tanggal, poli_id, dokter_id, COUNT(*) AS jumlah')
+                ->from('kunjungan')->group_by(array('tanggal', 'poli_id', 'dokter_id'))->get()->result();
+            foreach ($fakta as $f) {
+                $ada = $this->db->get_where('dm_dim_waktu', array('tanggal' => $f->tanggal))->row();
+                if (!$ada) $this->db->insert('dm_dim_waktu', array('tanggal' => $f->tanggal,
+                    'tahun' => (int)substr($f->tanggal, 0, 4), 'bulan' => (int)substr($f->tanggal, 5, 2),
+                    'hari' => (int)substr($f->tanggal, 8, 2)));
+                $this->db->insert('dm_fakta_kunjungan', array('tanggal' => $f->tanggal,
+                    'poli_id' => $f->poli_id, 'dokter_id' => $f->dokter_id,
+                    'jumlah_kunjungan' => (int)$f->jumlah));
+            }
+        }
         $this->Simrs_model->audit('ETL data mart');
         return $n;
     }

@@ -19,3 +19,13 @@
 <button class="btn btn-sm btn-outline-primary">OK</button><?= form_close() ?></td>
 <td><a class="btn btn-sm btn-outline-danger" href="<?= site_url('farmasi/hapus/'.$o->id) ?>" onclick="return confirm('Hapus obat ini?')">Hapus</a></td></tr><?php endforeach; ?>
 </tbody></table></div><div class="card-footer small text-muted">Baris kuning = stok menipis (10 atau kurang).</div></div>
+<div class="card mt-3"><div class="card-header">Pelayanan Resep (FEFO - batch kedaluwarsa terdekat keluar dulu)</div><div class="card-body">
+<?= form_open('farmasi/layani_resep', array('class' => 'row g-2')) ?>
+<div class="col-md-4"><input name="nama_obat" class="form-control" placeholder="Nama obat" required></div>
+<div class="col-md-2"><input type="number" name="jumlah" class="form-control" placeholder="Jumlah" min="1" required></div>
+<div class="col-md-4"><select name="pasien_id" class="form-select"><option value="">- tanpa billing pasien -</option>
+<?php foreach ($pasien_list as $ps): ?><option value="<?= (int)$ps->id ?>"><?= e($ps->nama) ?> / <?= e($ps->no_rm) ?></option><?php endforeach; ?>
+</select></div>
+<div class="col-md-2"><button class="btn btn-success w-100">Layani Resep</button></div>
+<?= form_close() ?>
+</div></div>

@@ -26,14 +26,20 @@ class Laporan_rl extends MY_Controller {
         $this->render('laporan/rl', array('title' => 'Laporan RL & Mutu', 'rl' => $this->data_rl()));
     }
     public function ekspor() {
-        header('Content-Type: application/vnd.ms-excel; charset=utf-8');
-        header('Content-Disposition: attachment; filename=laporan-rl-simrs.xls');
-        echo "<table border=1><tr><th>Laporan</th><th>Indikator</th><th>Nilai</th></tr>";
+        $sheets = array();
         foreach ($this->data_rl() as $laporan => $items) {
-            foreach ($items as $indikator => $nilai) {
-                echo '<tr><td>' . e($laporan) . '</td><td>' . e($indikator) . '</td><td>' . e($nilai) . '</td></tr>';
+            $nama_sheet = substr(strtok($laporan, ' '), 0, 31);
+            if (strpos($laporan, 'RL') === 0) {
+                $bagian = explode(' ', $laporan);
+                $nama_sheet = $bagian[0] . ' ' . $bagian[1];
+            } else {
+                $nama_sheet = 'Indikator Mutu';
             }
+            $rows = array(array($laporan), array('Indikator', 'Nilai'));
+            foreach ($items as $indikator => $nilai) $rows[] = array($indikator, $nilai);
+            $sheets[$nama_sheet] = $rows;
         }
-        echo '</table>';
+        $this->load->library('xlsx_writer');
+        $this->xlsx_writer->unduh('laporan-rl-simrs.xlsx', $sheets);
     }
 }

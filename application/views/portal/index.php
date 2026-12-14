@@ -7,6 +7,11 @@
 <h3 class="text-center">SIMRS MediCare</h3>
 <p class="text-center text-muted">Portal Pasien — Booking Online</p>
 <?php if ($sukses): ?><div class="alert alert-success"><?= e($sukses) ?></div><?php endif; ?>
+<?php if (!empty($kode_qr)): ?><div class="text-center mb-3"><div id="qr-checkin" class="d-inline-block bg-white p-2"></div>
+<div class="small text-muted">Tunjukkan QR ini saat check-in di rumah sakit</div></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>new QRCode(document.getElementById('qr-checkin'),{text:'<?= e($kode_qr) ?>',width:160,height:160});</script>
+<?php endif; ?>
 <?php if ($error): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?>
 <div class="card"><div class="card-body">
 <?= form_open('portal/booking') ?>
@@ -20,7 +25,10 @@
 <select name="dokter" class="form-select"><?php foreach ($dokter as $d): ?><option><?= e($d->nama) ?></option><?php endforeach; ?></select></div>
 <div class="mb-3"><label class="form-label">Tanggal Kunjungan</label>
 <input type="date" name="tanggal" class="form-control" value="<?= date('Y-m-d') ?>" required></div>
+<div class="mb-3"><label class="form-label">Kode OTP (minta dulu bila belum punya)</label>
+<input name="otp" class="form-control" maxlength="6" inputmode="numeric" placeholder="6 digit"></div>
 <button class="btn btn-primary w-100">Booking Sekarang</button>
+<button type="submit" formaction="<?= site_url('portal/minta_otp') ?>" class="btn btn-outline-secondary w-100 mt-2">Minta Kode OTP</button>
 <?= form_close() ?>
 <hr>
 <?= form_open('portal/riwayat', array('method' => 'get')) ?>

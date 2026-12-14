@@ -22,7 +22,7 @@
         'Manajemen' => array('master'=>'Master Data','modul/index/penjamin'=>'Master Penjamin',
           'modul/index/tindakan'=>'Master Tindakan','modul/index/icd10'=>'Master ICD-10',
           'modul/index/logistik'=>'Gudang & Pengadaan','modul/index/kepegawaian'=>'Kepegawaian & Presensi',
-          'modul/index/jasa_medis'=>'Jasa Medis','modul/index/akuntansi'=>'Akuntansi & Jurnal'),
+          'modul/index/jasa_medis'=>'Jasa Medis','modul/index/akuntansi'=>'Akuntansi & Jurnal','keuangan'=>'Laporan Keuangan'),
         'Layanan Pasien' => array('modul/index/portal_booking'=>'Booking Portal Pasien','portal'=>'Portal Pasien (Publik)',
           'modul/index/kios'=>'Kios & Antrian Loket','kios'=>'Layar Kios (Publik)',
           'modul/index/notifikasi'=>'Notifikasi','modul/index/formulir'=>'Formulir Dinamis'),
@@ -61,10 +61,21 @@
 <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="<?= base_url('assets/js/app.js') ?>"></script>
 <script>
 if (window.jQuery && jQuery.fn.DataTable) { jQuery('table.datatable').DataTable({pageLength:10, language:{search:'Cari:', lengthMenu:'Tampilkan _MENU_ data'}}); }
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('<?= base_url('service-worker.js') ?>').catch(function(){}); }
+document.querySelectorAll('button[onclick*="confirm"]').forEach(function(b){
+  var pesan=b.getAttribute('onclick'); b.removeAttribute('onclick');
+  b.addEventListener('click',function(ev){ ev.preventDefault();
+    var form=b.closest('form');
+    if(window.Swal){ Swal.fire({title:'Yakin?',text:'Data yang dihapus tidak bisa dikembalikan.',
+      icon:'warning',showCancelButton:true,confirmButtonText:'Ya, hapus',cancelButtonText:'Batal'})
+      .then(function(r){ if(r.isConfirmed && form) form.submit(); }); }
+    else if(confirm('Hapus data ini?') && form) form.submit();
+  });
+});
 try {
   var es = new EventSource('<?= site_url('realtime/stream') ?>');
   es.onmessage = function(ev) {
