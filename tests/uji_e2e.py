@@ -115,9 +115,14 @@ try:
     # daftar akun baru
     req('auth/logout')
     s,h=req('auth/daftar'); cek('Halaman daftar', s==200 and 'Daftar Akun' in h, str(s))
+    s,h=req('auth/daftar',{'csrf_test_name':csrf(h),'nama':'Admin Baru','username':'adminbaru',
+        'role':'kasir','password':'password123','konfirmasi':'password123'})
+    cek('Pendaftar pertama jadi admin masuk dashboard', 'Dashboard' in h, h[:200])
+    req('auth/logout')
+    s,h=req('auth/daftar')
     s,h=req('auth/daftar',{'csrf_test_name':csrf(h),'nama':'Petugas Baru','username':'petugasbaru',
         'role':'kasir','password':'password123','konfirmasi':'password123'})
-    cek('Daftar akun baru masuk dashboard', 'Dashboard' in h, h[:200])
+    cek('Daftar berikutnya menunggu aktivasi admin', 'menunggu diaktifkan' in h, h[:200])
     req('auth/logout')
     s,h=req('auth/daftar')
     s,h=req('auth/daftar',{'csrf_test_name':csrf(h),'nama':'Duplikat','username':'petugasbaru',

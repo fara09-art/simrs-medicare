@@ -8,6 +8,7 @@
   <h3 class="text-center mb-1">SIMRS MediCare</h3>
   <p class="text-center text-muted mb-4">Sistem Informasi Manajemen Rumah Sakit</p>
   <?php if ($this->session->flashdata('error')): ?><div class="alert alert-danger"><?= e($this->session->flashdata('error')) ?></div><?php endif; ?>
+  <?php if ($this->session->flashdata('success')): ?><div class="alert alert-success"><?= e($this->session->flashdata('success')) ?></div><?php endif; ?>
   <?= form_open('auth/login') ?>
     <div class="mb-3"><label class="form-label">Username</label><input name="username" class="form-control" required autofocus></div>
     <div class="mb-3"><label class="form-label">Password</label><input type="password" name="password" class="form-control" required></div>

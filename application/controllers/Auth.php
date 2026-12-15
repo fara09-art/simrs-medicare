@@ -42,7 +42,9 @@ class Auth extends CI_Controller {
         $this->load->view('auth/login');
     }
     /** Daftar akun baru. Pendaftar pertama (belum ada admin selain akun contoh)
-        otomatis menjadi admin; berikutnya memilih role non-admin. */
+        otomatis menjadi admin dan langsung masuk; pendaftar berikutnya
+        memilih role non-admin dan menunggu diaktifkan Administrator, supaya
+        orang asing tidak bisa langsung masuk ke data rumah sakit. */
     public function daftar() {
         if ($this->session->userdata('user_id')) redirect('dashboard');
         $admin_nyata = $this->db->where('role', 'admin')->where('aktif', 1)
@@ -68,16 +70,23 @@ class Auth extends CI_Controller {
                 $this->session->set_flashdata('error', 'Konfirmasi password tidak sama.');
                 redirect('auth/daftar');
             }
-            if ($this->Simrs_model->user_by_username($username)) {
+            if ($this->db->where('username', $username)->count_all_results('users')) {
                 $this->session->set_flashdata('error', 'Username sudah dipakai, pilih yang lain.');
                 redirect('auth/daftar');
             }
             $id = $this->Simrs_model->insert('users', array('nama' => $nama,
                 'username' => $username,
                 'password' => password_hash($password, PASSWORD_BCRYPT),
-                'role' => $role, 'aktif' => 1));
+                'role' => $role, 'aktif' => $pertama ? 1 : 0));
+            $this->Simrs_model->audit('Daftar akun baru sebagai ' . $role
+                . ($pertama ? '' : ' (menunggu aktivasi admin)'));
+            if (!$pertama) {
+                $this->session->set_flashdata('success',
+                    'Pendaftaran diterima. Akunmu menunggu diaktifkan Administrator '
+                    . 'di Master Data > Pengguna & Hak Akses sebelum bisa masuk.');
+                redirect('auth/login');
+            }
             $this->session->set_userdata(array('user_id' => $id, 'nama' => $nama, 'role' => $role));
-            $this->Simrs_model->audit('Daftar akun baru sebagai ' . $role);
             redirect('dashboard');
         }
         $this->load->view('auth/daftar', array('pertama' => $pertama));

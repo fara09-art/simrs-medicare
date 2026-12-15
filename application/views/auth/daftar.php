@@ -10,6 +10,9 @@
   <?php if ($pertama): ?>
   <div class="alert alert-info">Anda pendaftar pertama, akun ini otomatis menjadi
   <strong>Administrator</strong> rumah sakit.</div>
+  <?php else: ?>
+  <div class="alert alert-info">Setelah mendaftar, akun Anda menunggu diaktifkan
+  <strong>Administrator</strong> sebelum bisa masuk.</div>
   <?php endif; ?>
   <?php if ($this->session->flashdata('error')): ?><div class="alert alert-danger"><?= e($this->session->flashdata('error')) ?></div><?php endif; ?>
   <?= form_open('auth/daftar') ?>
@@ -40,7 +43,7 @@
       <input type="password" name="password" class="form-control" required minlength="8"></div>
     <div class="mb-3"><label class="form-label">Konfirmasi Password</label>
       <input type="password" name="konfirmasi" class="form-control" required minlength="8"></div>
-    <button class="btn btn-success w-100">Daftar dan Masuk</button>
+    <button class="btn btn-success w-100"><?= $pertama ? 'Daftar dan Masuk' : 'Daftar' ?></button>
   <?= form_close() ?>
   <p class="text-center mt-3 mb-0">Sudah punya akun?
     <a href="<?= site_url('auth/login') ?>">Masuk di sini</a></p>
