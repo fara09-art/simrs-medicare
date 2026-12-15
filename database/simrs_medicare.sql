@@ -210,3 +210,6 @@ CREATE INDEX idx_operasi_pasien ON operasi_jadwal (pasien_id);
 CREATE INDEX idx_gizi_pasien ON gizi_order (pasien_id);
 CREATE INDEX idx_bankdarah_pasien ON bank_darah (pasien_id);
 CREATE INDEX idx_igd_pasien ON igd_kunjungan (pasien_id);
+-- Kolom token lupa password SIMRS MediCare
+ALTER TABLE users ADD COLUMN reset_token VARCHAR(255) NULL;
+ALTER TABLE users ADD COLUMN reset_expired DATETIME NULL;

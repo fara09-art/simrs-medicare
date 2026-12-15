@@ -131,6 +131,16 @@ try:
     s,h=req('auth/login'); tok=csrf(h)
     s,h=req('auth/login',{'csrf_test_name':tok,'username':'admin','password':'admin123'})
     cek('Login admin lagi', 'Dashboard' in h, h[:200])
+    # lupa password
+    req('auth/logout')
+    s,h=req('auth/lupa'); cek('Halaman lupa password', s==200 and 'Lupa Password' in h, str(s))
+    s,h=req('auth/lupa',{'csrf_test_name':csrf(h),'username':'adminbaru'})
+    cek('Minta tautan reset', 'tautan reset password sudah dikirim' in h, h[:200])
+    s,h=req('auth/reset/tokenngawur')
+    cek('Token reset ngawur ditolak', 'tidak valid' in h, h[:200])
+    s,h=req('auth/login'); tok=csrf(h)
+    s,h=req('auth/login',{'csrf_test_name':tok,'username':'admin','password':'admin123'})
+    cek('Login admin lagi setelah lupa', 'Dashboard' in h, h[:200])
     # 2FA
     s,h=req('profil'); tok=csrf(h)
     s,h=req('profil/aktifkan_2fa',{'csrf_test_name':tok})

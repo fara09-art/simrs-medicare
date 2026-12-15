@@ -14,6 +14,7 @@
     <div class="mb-3"><label class="form-label">Password</label><input type="password" name="password" class="form-control" required></div>
     <button class="btn btn-primary w-100">Masuk</button>
   <?= form_close() ?>
-  <p class="text-center mt-3 mb-0">Belum punya akun?
+  <p class="text-center mt-3 mb-0"><a href="<?= site_url('auth/lupa') ?>">Lupa password?</a></p>
+  <p class="text-center mt-2 mb-0">Belum punya akun?
     <a href="<?= site_url('auth/daftar') ?>">Daftar di sini</a></p>
 </div></body></html>

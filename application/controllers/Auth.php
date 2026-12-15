@@ -91,6 +91,60 @@ class Auth extends CI_Controller {
         }
         $this->load->view('auth/daftar', array('pertama' => $pertama));
     }
+    /** Lupa password: buat token reset, kirim lewat antrian notifikasi/email. */
+    public function lupa() {
+        if ($this->input->post()) {
+            $username = trim((string)$this->input->post('username', TRUE));
+            $user = $this->db->get_where('users', array('username' => $username))->row();
+            if ($user && $this->db->field_exists('reset_token', 'users')) {
+                $token = bin2hex(random_bytes(24));
+                $this->db->where('id', $user->id)->update('users', array(
+                    'reset_token' => hash('sha256', $token),
+                    'reset_expired' => date('Y-m-d H:i:s', time() + 3600)));
+                $tautan = site_url('auth/reset/' . $token);
+                if ($this->db->table_exists('notifikasi')) {
+                    $this->db->insert('notifikasi', array('kanal' => 'Email',
+                        'tujuan' => $username, 'judul' => 'Reset Password SIMRS MediCare',
+                        'pesan' => 'Tautan reset password (berlaku 1 jam): ' . $tautan,
+                        'status' => 'Antrian', 'created_at' => date('Y-m-d H:i:s')));
+                }
+            }
+            // Pesan sama ada/tidak ada username, supaya tidak bisa menebak akun
+            $this->session->set_flashdata('success',
+                'Jika username terdaftar, tautan reset password sudah dikirim. '
+                . 'Periksa email/notifikasi dari Administrator, berlaku 1 jam.');
+            redirect('auth/login');
+        }
+        $this->load->view('auth/lupa');
+    }
+    public function reset($token = '') {
+        $user = NULL;
+        if ($token && $this->db->field_exists('reset_token', 'users')) {
+            $user = $this->db->get_where('users',
+                array('reset_token' => hash('sha256', $token)))->row();
+            if ($user && strtotime($user->reset_expired) < time()) $user = NULL;
+        }
+        if (!$user) {
+            $this->session->set_flashdata('error',
+                'Tautan reset tidak valid atau sudah kedaluwarsa. Minta tautan baru.');
+            redirect('auth/lupa');
+        }
+        if ($this->input->post()) {
+            $password = (string)$this->input->post('password');
+            if (strlen($password) < 8 || $password !== (string)$this->input->post('konfirmasi')) {
+                $this->session->set_flashdata('error',
+                    'Password minimal 8 karakter dan konfirmasi harus sama.');
+                redirect('auth/reset/' . $token);
+            }
+            $this->db->where('id', $user->id)->update('users', array(
+                'password' => password_hash($password, PASSWORD_BCRYPT),
+                'reset_token' => NULL, 'reset_expired' => NULL));
+            $this->session->set_flashdata('success',
+                'Password berhasil diganti. Silakan masuk dengan password baru.');
+            redirect('auth/login');
+        }
+        $this->load->view('auth/reset', array('token' => $token));
+    }
     public function verifikasi_2fa() {
         $pending = $this->session->userdata('pending_2fa_user_id');
         if (!$pending) redirect('auth/login');
